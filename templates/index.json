@@ -8,6 +8,101 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {},
-  "order": []
+  "sections": {
+    "featured_product_wUmQ6L": {
+      "type": "featured-product",
+      "blocks": {
+        "text_fFhFAe": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_aeDQKQ": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_8ETxTF": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_wqKCBH": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_awcKBb": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_DTRjyz": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_NqMCcW": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_fFhFAe",
+        "title_aeDQKQ",
+        "price_8ETxTF",
+        "variant_picker_wqKCBH",
+        "quantity_selector_awcKBb",
+        "buy_buttons_DTRjyz",
+        "share_NqMCcW"
+      ],
+      "disabled": true,
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "",
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_collection_dPK98t": {
+      "type": "custom-collection",
+      "name": "Custom Collection",
+      "settings": {
+        "collection": "electronics",
+        "heading": "Custom Collection",
+        "description": "",
+        "products_per_row": 4,
+        "device_view": "desktop",
+        "desktop_columns": 4,
+        "tablet_columns": 3,
+        "mobile_columns": "2",
+        "products_to_show": 8,
+        "enable_quick_add": true,
+        "enable_vendor_filter": true,
+        "enable_price_display": true,
+        "enable_sale_badge": true,
+        "enable_rating": true
+      }
+    }
+  },
+  "order": [
+    "featured_product_wUmQ6L",
+    "custom_collection_dPK98t"
+  ]
 }
