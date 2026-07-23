@@ -1,0 +1,185 @@
+{{ 'filters-sorts.css'
+   | asset_url | stylesheet_tag }}
+<script src="{{ 'filters-and-sorts.js' | asset_url }}" defer></script>
+
+
+<div id="mobile-filter-container">
+
+  <!-- Main Drawer -->
+  <div class="mobile-filter-drawer">
+
+    <div class="drawer-header">
+    <h3>Filter & Sort</h3>
+    <button type="button" id="drawer-close">✕</button>
+  
+  </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu">
+
+      <button data-target="collections-panel">Collections ></button>
+
+      <button data-target="availability-panel">Availability ></button>
+
+      <button data-target="price-panel">Price ></button>
+
+      <button data-target="vendors-panel">Vendors ></button>
+
+      <button data-target="sort-panel">Sort By ></button>
+
+    </div>
+   
+
+
+  <!-- Collections Panel -->
+  <div id="collections-panel" class="drawer-panel">
+
+    <button  type="button" class="back-btn">← Collection</button>
+
+    <!-- Collection Liquid Code -->
+
+   {% for collection_item in collections %}
+      {% if collection_item.all_products_count > 0 %}
+        <a
+          href="{{ collection_item.url }}"
+          class="{% if collection.handle == collection_item.handle %}{% endif %}"
+        >
+          <p>{{ collection_item.title }}</p>
+          ({{ collection_item.all_products_count }})
+        </a>
+      {% endif %}
+    {% endfor %}
+
+  </div>
+
+<form id="sortingFromDrawer">
+  <!-- Availability Panel -->
+  <div id="availability-panel" class="drawer-panel">
+
+    <button type="button" class="back-btn">← Availability</button>
+
+    {% for filter in collection.filters %}
+      {% if filter.label == 'Availability' %}
+
+       {% for value in filter.values %}
+
+        <label >
+
+          <input
+            type="radio"
+            class="availability-checkbox"
+            name="{{ value.param_name }}"
+            value="{{ value.value }}"
+            {% if value.active %}checked{% endif %}
+          >
+
+          {{ value.label }}
+
+          <span>({{ value.count }})</span>
+
+        </label>
+
+      {% endfor %}
+
+      {% endif %}
+    {% endfor %}
+
+  </div>
+
+  <!-- Price Panel -->
+
+  <div id="price-panel" class="drawer-panel">
+   <button type="button" class="back-btn">← Price</button>
+
+  {% for filter in collection.filters %}
+  {% if filter.type == 'price_range' %}
+    From
+    <input
+      id="min-price-input1"
+      type="number"
+      name="{{ filter.min_value.param_name }}"
+      value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+      placeholder="Min">
+
+    <span>to</span>
+
+    <input
+       id="max-price-input1"
+      type="number"
+      name="{{ filter.max_value.param_name }}"
+      value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
+      placeholder="Max ">
+
+  {% endif %}
+{% endfor %}
+
+  </div>
+  
+
+  <!-- Vendors Panel -->
+
+  <div id="vendors-panel" class="drawer-panel">
+
+ {% for filter in collection.filters %}
+  {% if filter.label == 'Vendors' %}
+   <button type="button" class="back-btn">← Vendors</button>
+      {% for value in filter.values %}
+
+        <label class="vendor-item">
+
+          <input
+            type="checkbox"
+            class=""
+            name="{{ value.param_name }}"
+            value="{{ value.value }}"
+            {% if value.active %}checked{% endif %}
+          >
+
+          {{ value.label }}
+
+          <span>({{ value.count }})</span>
+
+        </label>
+
+      {% endfor %}
+  {% endif %}
+{% endfor %}
+
+
+  </div>
+</form>
+
+  <!-- Sort Panel -->
+
+  <div id="sort-panel" class="drawer-panel">
+     <button  type="button" class="back-btn">← Sort by</button>
+<select id="mobile-sort-by">
+  {% for option in collection.sort_options %}
+    <option
+      value="{{ option.value }}"
+      {% if option.value == collection.sort_by %}selected{% endif %}
+    >
+      {{ option.name }}
+    </option>
+  {% endfor %}
+</select>
+  </div>
+     <div class="drawer-footer">
+
+    <button class="remove-all" id="remove-all">
+        Remove All
+    </button>
+
+    <button class="panel-clear">
+        Clear
+    </button>
+
+    <button class="apply-btn">
+        Apply
+    </button>
+    </div>
+
+
+ </div>
+
+</div>

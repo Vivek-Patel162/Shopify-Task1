@@ -1,0 +1,158 @@
+<div class="custom-card">
+
+  <div class="custom-card-image">
+{% if card_product.compare_at_price > card_product.price %}
+  <span class="sale-badge">
+    Sale
+  </span>
+{% endif %}
+
+{% unless card_product.available %}
+  <span class="sold-out-badge">
+    Sold Out
+  </span>
+{% endunless %}
+
+    <a href="{{ card_product.url }}">
+
+      <img
+        src="{{ card_product.featured_image | image_url: width:700 }}"
+        alt="{{ card_product.title }}"
+        width=""
+        height=""
+      >
+
+    </a>
+
+  </div>
+
+  <div class="custom-card-content">
+
+      {% if section.settings.enable_vendor %}
+        <span class="vendor">
+          {{ card_product.vendor }}
+        </span>
+           {{ card_product.available }}
+      {% endif %}
+
+      <h3>
+
+        <a href="{{ card_product.url }}">
+          {{ card_product.title }}
+        </a>
+
+      </h3>
+
+
+      <h3>
+
+        
+          {{ card_product.price | money }}
+       
+
+      </h3>
+
+      {% if section.settings.enable_rating %}
+
+      {% assign rating = card_product.metafields.custom.rating.value %}
+
+{% if rating != blank %}
+  <div class="product-rating">
+
+    {% assign full_stars = rating.rating | floor %}
+    {% assign decimal = rating.rating | modulo: 1 %}
+    {% assign next_star = full_stars | plus: 1 %}
+  
+
+    {% for i in (1..5) %}
+      {% if i <= full_stars %}
+        <span class="star filled">★</span>
+      {% elsif decimal >= 0.5 and i == next_star %}
+        <span class="star half">★</span>
+      {% else %}
+        <span class="star empty">★</span>
+      {% endif %}
+    {% endfor %}
+
+    <span class="rating-value">{{ rating }}</span>
+
+  </div>
+  {% endif %}
+{% endif %}
+
+
+{% comment %} add to cart button {% endcomment %}
+
+{% if section.settings.enable_quick_add %}      
+{% if card_product.available %}
+
+  {% if card_product.variants.size == 1 %}
+
+    {% form 'product', card_product %}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ card_product.first_available_variant.id }}"
+      >
+
+      <button
+        type="button"
+        class="quick-add-btn"
+        data-variant-id="{{ card_product.first_available_variant.id }}"
+      >
+
+        Add to Cart
+      </button>
+    {% endform %}
+
+  {% else %}
+
+    <button
+      type="button"
+      class="quick-add-btn open-popup"
+      data-product-id="{{ card_product.id }}"
+    >
+      Select Options
+    </button>
+
+  {% endif %}
+
+{% else %}
+
+  <button
+    type="button"
+    class="quick-add-btn disable"
+    disabled
+  >
+    Sold Out
+  </button>
+
+   {% endif %}
+{% endif %}
+
+
+  </div>
+    <!-- Hidden Variant Data -->
+
+  <script type="application/json" class="product-json">
+ {
+  "id": {{ card_product.id }},
+  "title": {{ card_product.title | json }},
+  "vendor": {{ card_product.vendor | json }},
+  "featured_image": {{ card_product.featured_image | image_url: width: 800 | json }},
+  "variants": [
+    {% for variant in card_product.variants %}
+    {
+      "id": {{ variant.id }},
+      "title": {{ variant.title | json }},
+      "price": {{ variant.price }},
+      "available": {{ variant.available | json }},
+      "inventory_quantity": {{ variant.inventory_quantity }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+  </script>
+
+
+</div>

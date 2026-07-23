@@ -1,0 +1,149 @@
+{% liquid
+  assign featured_image = product.featured_image
+  assign second_image = blank
+
+  if product.images.size > 1
+    assign second_image = product.images[1]
+  endif
+
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+
+  assign sold_out = false
+  unless product.available
+    assign sold_out = true
+  endunless
+%}
+
+<div
+  class="product-card"
+  data-vendor="{{ product.vendor }}"
+>
+
+  <div class="product-card__media">
+
+    {% if on_sale %}
+      <span class="badge badge-sale">
+        Sale
+      </span>
+    {% endif %}
+
+    {% if sold_out %}
+      <span class="badge badge-soldout">
+        Sold Out
+      </span>
+    {% endif %}
+
+    <a href="{{ product.url }}">
+
+      {% if featured_image %}
+
+        <img
+          class="primary-image"
+          src="{{ featured_image | image_url: width: 700 }}"
+          alt="{{ featured_image.alt | escape }}"
+          loading="lazy"
+          width="{{ featured_image.width }}"
+          height="{{ featured_image.height }}"
+        >
+
+      {% endif %}
+
+      {% if second_image %}
+
+        <img
+          class="secondary-image"
+          src="{{ second_image | image_url: width: 700 }}"
+          alt="{{ second_image.alt | escape }}"
+          loading="lazy"
+          width="{{ second_image.width }}"
+          height="{{ second_image.height }}"
+        >
+
+      {% endif %}
+
+    </a>
+
+  </div>
+
+  <div class="product-card__content">
+
+    <p class="product-vendor">
+      {{ product.vendor }}
+    </p>
+
+    <h3 class="product-title">
+
+      <a href="{{ product.url }}">
+        {{ product.title }}
+      </a>
+
+    </h3>
+
+    {% if product.metafields.custom.rating != blank %}
+
+      {% render 'rating-stars',
+        rating: product.metafields.custom.rating.value
+      %}
+
+    {% endif %}
+
+    <div class="product-price">
+
+      {% if on_sale %}
+
+        <span class="sale-price">
+
+          {{ product.price | money }}
+
+        </span>
+
+        <span class="compare-price">
+
+          {{ product.compare_at_price | money }}
+
+        </span>
+
+      {% else %}
+
+        <span class="regular-price">
+
+          {{ product.price | money }}
+
+        </span>
+
+      {% endif %}
+
+    </div>
+
+    {% form 'product', product %}
+
+      <input
+        type="hidden"
+        name="id"
+        value="{{ product.selected_or_first_available_variant.id }}"
+      >
+
+      <button
+        type="submit"
+        class="add-to-cart-btn"
+        {% unless product.available %}
+          disabled
+        {% endunless %}
+      >
+
+        {% if product.available %}
+          Add to Cart
+        {% else %}
+          Sold Out
+        {% endif %}
+
+      </button>
+
+    {% endform %}
+
+  </div>
+
+</div>

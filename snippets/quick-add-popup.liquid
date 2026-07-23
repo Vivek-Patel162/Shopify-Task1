@@ -1,0 +1,209 @@
+<div
+  id="custom-collection-popup"
+  class="custom-popup hidden"
+>
+
+  <!-- Overlay -->
+
+  <div class="popup-overlay"></div>
+
+  <!-- Popup -->
+
+  <div class="popup-content">
+
+    <!-- Close -->
+
+    <button
+      class="popup-close"
+      type="button"
+    >
+      &times;
+    </button>
+
+    <!-- Product Image -->
+
+    <div class="popup-image">
+
+      <img
+        id="popup-product-image"
+        src=""
+        alt=""
+        width=""
+        height=""
+      >
+
+    </div>
+
+    <!-- Product Details -->
+
+    <div class="popup-details">
+
+      <h2 id="popup-product-title"></h2>
+
+      <p
+        id="popup-product-vendor"
+        class="popup-vendor"
+      ></p>
+
+      <!-- Variant -->
+
+      <div class="popup-field">
+
+        <label>
+
+          Variant
+
+        </label>
+
+        <select
+          id="popup-variant-select"
+        >
+
+        </select>
+
+      </div>
+
+      <!-- Price -->
+
+      <div class="popup-field">
+
+        <label>
+
+          Price
+
+        </label>
+
+        <div
+          id="popup-price"
+          class="popup-price"
+        >
+
+        </div>
+
+      </div>
+
+      <!-- Inventory -->
+
+      <div class="popup-field">
+
+        <label>
+
+          Inventory
+
+        </label>
+
+        <span
+          id="popup-inventory"
+        >
+
+        </span>
+
+      </div>
+
+      <!-- Quantity -->
+
+      <div class="popup-field">
+
+        <label>
+
+          Quantity
+
+        </label>
+
+        <div class="quantity-wrapper">
+
+          <button
+            class="qty-minus"
+            type="button"
+          >
+
+            -
+
+          </button>
+
+          <input
+            id="popup-quantity"
+            type="number"
+            min="1"
+            value="1"
+          >
+
+          <button
+            class="qty-plus"
+            type="button"
+          >
+
+            +
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Loader -->
+
+      <div
+        id="popup-loader"
+        class="popup-loader hidden"
+      >
+
+        Adding to Cart...
+
+      </div>
+
+      <!-- Add To Cart -->
+
+      <button
+        id="popup-add-cart"
+        class="popup-cart-btn"
+        type="button"
+      >
+        Add To Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!--   Popup -->
+
+<div
+  id="cart-success-popup"
+  class="cart-success hidden"
+>
+
+  <div class="success-box">
+
+    <h3>
+      ✔ Product Added Successfully
+    </h3>
+
+    <p>
+
+      Your item has been added to cart.
+
+    </p>
+
+    <div class="success-buttons">
+
+    <button  class="view-cart-btn">
+
+      View Cart
+    </button>
+  
+      <button
+        class="continue-shopping"
+        type="button"
+      >
+        Continue Shopping
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

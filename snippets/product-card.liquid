@@ -1,0 +1,170 @@
+<div
+  class="custom-product-card"
+  data-product-id="{{ product.id }}"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
+>
+
+  <!-- Product Image -->
+  <div class="product-image">
+    <a href="{{ product.url }}">
+      {% if product.featured_image %}
+        {{
+          product.featured_image
+          | image_url: width: 600
+          | image_tag:
+          loading: 'lazy',
+          alt: product.title
+        }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {% endif %}
+    </a>
+
+    <!-- Sale Badge -->
+
+    {% if section.settings.enable_sale_badge %}
+      {% if product.compare_at_price > product.price %}
+        <span class="sale-badge">
+          Sale
+        </span>
+      {% endif %}
+    {% endif %}
+
+    <!-- Sold Out Badge -->
+
+    {% unless product.available %}
+      <span class="sold-out-badge">
+        Sold Out
+      </span>
+    {% endunless %}
+  </div>
+
+  <!-- Product Information -->
+
+  <div class="product-info">
+
+    <h3 class="product-title">
+
+      <a href="{{ product.url }}">
+
+        {{ product.title }}
+
+      </a>
+
+    </h3>
+
+    <!-- Vendor -->
+
+    <div class="product-vendor">
+
+      {{ product.vendor }}
+
+    </div>
+
+    <!-- Rating -->
+
+   {% assign rating = product.metafields.custom.rating.value %}
+
+{% if rating %}
+
+  {% assign rating_value = rating.rating %}
+  {% assign full_stars = rating_value | floor %}
+  {% assign decimal = rating_value | modulo: 1 %}
+  {% assign half_star = false %}
+
+  {% if decimal >= 0.5 %}
+    {% assign half_star = true %}
+  {% endif %}
+
+  <div>{{ rating_value }}</div>
+
+  <div class="product-rating">
+
+    {% for i in (1..rating.scale_max) %}
+
+      {% if i <= full_stars %}
+        <span class="star filled">★</span>
+      {% elsif half_star %}
+        <span class="star half">★</span>
+        {% assign half_star = false %}
+      {% else %}
+        <span class="star">★</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+{% endif %}
+
+    <!-- Price -->
+
+    {% if section.settings.enable_price_display %}
+      <div class="product-price">
+        {% if product.compare_at_price > product.price %}
+          <span class="sale-price">
+            {{ product.price | money }}
+          </span>
+          <span class="compare-price">
+            {{ product.compare_at_price | money }}
+          </span>
+        {% else %}
+          <span class="regular-price">
+            {{ product.price | money }}
+          </span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <!-- Quick Add -->
+
+    {% if section.settings.enable_quick_add %}
+      {% if product.available %}
+        {% if product.variants.size == 1 %}
+          <button
+            class="quick-add-btn"
+            data-variant-id="{{ product.first_available_variant.id }}"
+          >
+            Add To Cart
+          </button>
+
+        {% else %}
+
+          <button
+            class="quick-add-btn open-popup"
+            data-product-id="{{ product.id }}"
+          >
+            Select Options
+          </button>
+        {% endif %}
+      {% else %}
+        <button class="quick-add-btn  disable"  disabled>
+          Sold Out
+        </button>
+      {% endif %}
+    {% endif %}
+
+  </div>
+
+  <!-- Hidden Variant Data -->
+
+  <script type="application/json" class="product-json">
+ {
+  "id": {{ product.id }},
+  "title": {{ product.title | json }},
+  "vendor": {{ product.vendor | json }},
+  "featured_image": {{ product.featured_image | image_url: width: 800 | json }},
+  "variants": [
+    {% for variant in product.variants %}
+    {
+      "id": {{ variant.id }},
+      "title": {{ variant.title | json }},
+      "price": {{ variant.price }},
+      "available": {{ variant.available | json }},
+      "inventory_quantity": {{ variant.inventory_quantity }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+  </script>
+
+</div>

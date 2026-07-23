@@ -1,0 +1,38 @@
+{{ 'custom-cart-item-drawer.css'|asset_url |stylesheet_tag }}
+<div class="cart-item1" data-key="{{ item.key }}">
+  <div class="cart-item-image">
+    <img
+      src="{{ item.image | image_url: width: 150 }}"
+      alt="{{ item.title }}"
+      width="90"
+      height="90"
+    >
+  </div>
+
+  <div class="cart-item-content">
+    <h4>{{ item.title }}</h4>
+    {% if item.variant_id == settings.free_gift_product.selected_or_first_available_variant.id %}
+    <p class="cart-price">Free</p>
+   {% else %}
+    <p class="cart-price">
+        {{ item.final_line_price | money }}
+    </p>
+  {% endif %}
+
+    <div class="cart-bottom">
+      {% if item.variant_id == settings.free_gift_product.selected_or_first_available_variant.id %}
+    <span class="DrawerButonquantity">{{ item.quantity }}</span>
+   {% else %}
+      <div class="qty">
+        <button class="qty-minus1">−</button>
+       <span class="DrawerButonquantity">{{ item.quantity }}</span>
+        <button class="qty-plus1">+</button>
+      </div>
+
+      <button class="remove-item1">
+        🗑
+      </button>
+ {%endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<script src="{{ 'free-gifts.js' | asset_url }}" defer></script>
+<div
+  id="free-gift-config"
+  data-variant-id="{{ section.settings.free_gift_product.selected_or_first_available_variant.id }}"
+  data-minimum="{{ section.settings.minimum_cart_amount }}">
+   {% render 'customCart-Drawer' %}
+  Free Gift Page
+</div>
+{% schema %}
+{
+  "name": "Free Gift",
+  "settings": [
+    {
+      "type": "product",
+      "id": "free_gift_product",
+      "label": "Free Gift Product"
+    },
+    {
+      "type": "number",
+      "id": "minimum_cart_amount",
+      "label": "Minimum Cart Amount",
+      "default": 2000
+    }
+  ],
+   "presets": [
+    {
+      "name": "Free Gift"
+    }
+  ]
+}
+{% endschema %}

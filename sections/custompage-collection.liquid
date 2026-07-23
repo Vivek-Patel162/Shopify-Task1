@@ -1,0 +1,632 @@
+{{ 'custompage-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custompage-collection.js' | asset_url }}" defer></script>
+<script src="{{ 'free-gifts.js' | asset_url }}" defer></script>
+{% comment %} <script src="{{ 'customCart-Drawer.js'|asset_url }}" defer></script> {% endcomment %}
+<div
+  id="free-gift-config"
+  data-variant-id="{{ settings.free_gift_product.selected_or_first_available_variant.id }}"
+  data-minimum="{{settings.minimum_cart_amount }}">
+ 
+</div>
+
+
+
+<div class="custom-collection page-width"
+  style="
+    --section-padding-top: {{ section.settings.top }}px;
+    --section-padding-bottom: {{ section.settings.bottom }}px;
+  ">
+
+  <div
+  id="collection-config"
+  data-pagination="{{ section.settings.enable_pagination }}">
+</div>
+
+  <!-- Collection Header -->
+   {% if section.settings.enable_image %}
+   
+       <div class="collection-banner"
+        style="--banner-height:{{ section.settings.banner_height }}px;">
+         {% if  section.settings.custom_banner %} 
+        {{
+            section.settings.custom_banner
+          | image_url: width: 2000
+          | image_tag:
+            loading: 'lazy',
+            alt: ""
+         
+        }}
+          {% else %}
+         {{
+         collection.featured_image
+          | image_url: width: 2000
+          | image_tag:
+            loading: 'lazy',
+            alt: collection.title
+        }}
+        {% endif %}
+      </div>
+ 
+    {% endif %}
+  <div class="collection-header"
+    style="text-align:{{ section.settings.header_alignment }};">
+ 
+    <h1 style="font-size: {{ section.settings.heading_size }}px;">
+      {{ collection.title }}
+    </h1>
+
+   {% if section.settings.show_description and collection.description != blank %}
+      <div class="collection-description"
+        style="font-size: {{ section.settings.description_size }}px;">
+        {{ collection.description }}
+      </div>
+    {% endif %}
+
+  </div>
+
+  <!-- MAIN LAYOUT -->
+
+    {% render 'mobile-view' %}
+    {% render 'custom-collection-filters-and-sorts' %}
+
+  <div class="collection-layout {% unless section.settings.enable_filters %}no-sidebar{% endunless %}"
+    style="
+    --layout-card-gap: {{ section.settings.Layout_card_gap }}px;
+  "
+  >
+
+
+    <!--  LEFT SIDEBAR -->
+  {% if section.settings.enable_filters %}
+
+    <aside  id="collection-sidebar" class="collection-sidebar hide">
+<form id="CollectionFiltersForm">
+
+  <div class="filter-group">
+
+    {% if section.settings.enable_collection_filter %}
+  <h4>Collections</h4>
+  <div class="collection-list">
+    {% for collection_item in collections %}
+      {% if collection_item.all_products_count > 0 %}
+        <a
+          href="{{ collection_item.url }}"
+          class="collection-link {% if collection.handle == collection_item.handle %}active{% endif %}"
+        >
+          {{ collection_item.title }}
+          ({{ collection_item.all_products_count }})
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+
+      <!-- Vendor Filter -->
+   {% if section.settings.enable_vender_filter %}
+
+    {% for filter in collection.filters %}
+  {% if filter.label == 'Vendors' %}
+
+    <h4>Vendors</h4>
+
+    <div class="vendor-filter">
+
+      {% for value in filter.values %}
+
+        <label class="vendor-item">
+
+          <input
+            type="checkbox"
+            class="vendor-checkbox"
+            name="{{ value.param_name }}"
+            value="{{ value.value }}"
+            {% if value.active %}checked{% endif %}
+          >
+
+          {{ value.label }}
+
+          <span>({{ value.count }})</span>
+
+        </label>
+
+      {% endfor %}
+
+    </div>
+
+  {% endif %}
+{% endfor %}
+        {% endif %}
+
+      </div>
+
+      <!-- Availability -->
+      {% if section.settings.enable_availability_filter %}
+
+      <div class="filter-group">
+      {% for filter in collection.filters %}
+  {% if filter.label == 'Availability' %}
+
+    <h4>Availability</h4>
+
+    <div class="availability-filter">
+
+      {% for value in filter.values %}
+
+        <label class="availability-item">
+
+          <input
+            type="radio"
+            class="availability-checkbox"
+            name="{{ value.param_name }}"
+            value="{{ value.value }}"
+            {% if value.active %}checked{% endif %}
+          >
+
+          {{ value.label }}
+
+          <span>({{ value.count }})</span>
+
+        </label>
+
+      {% endfor %}
+
+    </div>
+
+  {% endif %}
+{% endfor %}
+        </div>
+      {% endif %}
+  
+
+      <!-- Price -->
+      {% if section.settings.enable_price_filter %}
+
+      <div class="filter-group">
+
+        <h4>Price</h4>
+
+        {% for filter in collection.filters %}
+  {% if filter.type == 'price_range' %}
+
+  <div class="price-filter-box">
+
+  <div class="price-inputs">
+
+    <input
+       id="min-price-input"
+      type="number"
+      name="{{ filter.min_value.param_name }}"
+      value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+      placeholder="Min">
+
+    <span>to</span>
+    
+    <input
+       id="max-price-input"
+      type="number"
+      name="{{ filter.max_value.param_name }}"
+      value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
+      placeholder="Max">
+     
+
+  </div>
+  
+
+  <button type="submit">
+      Apply
+  </button>
+
+</div>
+
+  {% endif %}
+{% endfor %}
+
+      </div>
+      {% endif %}
+   </form>
+    </aside>
+  {% endif %}
+  
+
+    <!-- RIGHT CONTENT -->
+
+    <div id="CollectionContainer">
+
+    <div class="collection-content">
+
+      <!-- Toolbar -->
+
+      <div class="collection-toolbar  hide">
+        {% if section.settings.enable_sorting %}
+    
+  <form id="CollectionSortForm">
+          {% comment %} sort by {% endcomment %}
+
+        <div class="sort-wrapper">
+       <label for="sort-by">Sort by:</label>
+      <select id="sort-by" name="sort_by">  
+     {% for option in collection.sort_options %}
+
+     <option 
+      value="{{ option.value }}"
+      {% if option.value == collection.sort_by %}selected{% endif %}
+    >
+      {{ option.name }}
+    </option>
+  {% endfor %}
+   </select>
+
+        </div>
+
+
+ 
+         </form>
+
+        {% endif %}
+
+        {% comment %} clear Filters button {% endcomment %}
+              {% if section.settings.enable_filters %}
+<div class="clear-filters-wrapper">
+  <button  type="button" id="clear-filters">Clear Filters</button>
+</div>
+{% endif %}
+
+   
+  {% comment %} search Products  {% endcomment %}
+   <input 
+    type="text"
+    class="search-box"
+    placeholder="Search Products"
+  >
+
+
+
+
+
+        {% if section.settings.show_product_count %}
+      <p id="totalValue">
+        {{ collection.products_count }} Items
+      </p>
+       {% endif %}
+
+      </div>
+
+ 
+ {% paginate collection.products by section.settings.products_per_page %}
+       <div
+  class="collection-grid"
+  data-products-per-page="{{ section.settings.products_per_page}}"
+  style="--mobile-columns: {{ section.settings.mobile_columns }};
+  --columns: {{ section.settings.columns }};
+   --card-gap: {{ section.settings.card_gap }}px;
+  ">
+
+
+            <div id="no-products-message" class="no-products-message" style="display: none;">
+             No products found.
+           </div>
+        
+         
+
+          {% for product in collection.products %}
+            
+            <div
+              class="product-item"
+              data-vendor="{{ product.vendor | handleize }}"
+              data-price="{{ product.price }}"
+              data-available="{{ product.available }}"
+            >
+              
+
+               {% render 'card-product-custom',
+                card_product: product
+              %} 
+
+            </div>
+
+          {% endfor %}
+          
+
+
+
+
+
+        </div>
+{% if section.settings.enable_pagination %}
+         {% if paginate.pages > 1 %}
+    <div class="pagination">
+
+      {% if paginate.previous %}
+        <a href="{{ paginate.previous.url }}" class="prev">
+          Previous
+        </a>
+      {% endif %}
+
+      {% for part in paginate.parts %}
+
+        {% if part.is_link %}
+          <a href="{{ part.url }}" class="page-number">
+            {{ part.title }}
+          </a>
+
+        {% else %}
+          <span class="page-number active">
+            {{ part.title }}
+          </span>
+
+        {% endif %}
+
+      {% endfor %}
+
+      {% if paginate.next %}
+        <a href="{{ paginate.next.url }}" class="next">
+          Next
+        </a>
+      {% endif %}
+
+    </div>
+  {% endif %}
+{% endif %}
+
+{% unless section.settings.enable_pagination %}
+  {% if paginate.next %}
+    <a
+      id="load-more-link"
+      href="{{ paginate.next.url }}"
+      style="display:none;">
+    </a>
+
+    <div id="scroll-trigger">
+      <div class="loading-spinner"></div>
+    </div>
+  {% endif %}
+{% endunless %}
+        
+{% endpaginate %}
+     
+        </div>
+        
+
+     
+
+        
+            
+
+
+        {% comment %} <nav class="custom-pagination">
+
+        </nav> {% endcomment %}
+       {% comment %} <div id="scroll-trigger">
+          <div class="loading-spinner"></div>
+       </div> {% endcomment %}
+     </div>
+
+    
+
+  </div>
+  {% render 'quick-add-popup' %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Custompage Collection",
+  "settings":[
+     {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+  "type": "image_picker",
+  "id": "custom_banner",
+  "label": "Custom Collection Banner"
+   },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+      {
+      "type": "range",
+      "id": "banner_height",
+      "label": "Banner Height (px)",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show Product Count",
+      "default": true
+    },
+      {
+      "type": "checkbox",
+      "id": "enable_pagination",
+      "label": "Enable Pagination",
+      "default": true
+    },
+    {
+      "type":"checkbox",
+      "id":"show_description",
+      "label":"Description",
+      "default":true
+    },
+      {
+      "type":"checkbox",
+      "id":"enable_image",
+      "label":"Image",
+      "default":true
+    },
+      {
+      "type": "header",
+      "content": " Layout Settings"
+    },
+      {
+      "type": "range",
+      "id": "Layout_card_gap",
+      "label": "Layout Card Gap (px)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type":"range",
+      "id":"products_per_page",
+      "label":"Products Per Page",
+      "min":4,
+      "max":32,
+      "step":4,
+      "default":8
+    },
+      {
+  "type": "select",
+  "id": "mobile_columns",
+  "label": "Mobile Columns",
+   "default": "2",
+   "options": [
+    {
+      "value": "1",
+      "label": "Column 1"
+    },
+    {
+      "value": "2",
+      "label": "Column 2"
+    }
+   ]
+  },
+    {
+      "type":"range",
+      "id":"columns",
+      "label":"Columns",
+      "min":1,
+      "max":6,
+      "step":1,
+      "default":4
+
+    },
+      {
+      "type": "header",
+      "content": "Product Card"
+    },
+     {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Product Card Gap (px)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type":"checkbox",
+      "id":"enable_quick_add",
+      "label":"Enable Quick Add",
+      "default":true
+    },
+      {
+      "type":"checkbox",
+      "id":"enable_rating",
+      "label":"Enable Rating",
+      "default":true
+    },
+      {
+      "type":"checkbox",
+      "id":"enable_vendor",
+      "label":"Vendor",
+      "default":true
+    },
+       {
+      "type": "header",
+      "content": "Filtering ans sorting"
+    },
+    {
+      "type":"checkbox",
+      "id":"enable_filters",
+      "label":"Filters",
+      "default":true
+    },
+    {
+      "type":"checkbox",
+      "id":"enable_collection_filter",
+      "label":"Collection Filter",
+      "default":true
+    },
+      {
+      "type":"checkbox",
+      "id":"enable_vender_filter",
+      "label":"Vendor Filter",
+      "default":true
+    },
+      {
+      "type":"checkbox",
+      "id":"enable_availability_filter",
+      "label":"Availability Filter",
+      "default":true
+    },
+    {
+      "type":"checkbox",
+      "id":"enable_price_filter",
+      "label":"Price Filter",
+      "default":true
+    },
+    {
+      "type":"checkbox",
+      "id":"enable_sorting",
+      "label":"Sorting",
+      "default":true
+    },
+   
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+     {
+      "type":"range",
+      "id":"top",
+      "label":"Top",
+      "min":0,
+      "max":100,
+      "step":4,
+      "default":36 
+    },
+     {
+      "type":"range",
+      "id":"bottom",
+      "label":"Bottom",
+      "min":0,
+      "max":100,
+      "step":4,
+      "default":36
+    }
+
+  ]
+}
+{% endschema %}

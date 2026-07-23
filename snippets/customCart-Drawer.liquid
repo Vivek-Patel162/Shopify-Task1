@@ -1,0 +1,46 @@
+{{ 'customCart-Drawer.css'|asset_url|stylesheet_tag }}
+<script src="{{ 'customCart-Drawer.js'|asset_url }}" defer></script>
+
+<div id="CustomCartDrawer" class="custom-cart-drawer">
+  {% comment %} header {% endcomment %}
+
+  <div class="custom-cart-header">
+    <h2>Cart (<span id="cart-count">{{ cart.item_count }}</span>)</h2>
+
+    <button class="drawer-close">
+      ✕
+    </button>
+  </div>
+
+
+    {% comment %} itmes {% endcomment %}
+     <div class="custom-cart-body">
+
+   <p class="EmptyMessage" style="display:none;">Your cart is currently empty.</p>
+
+  <div class="custom-cart-items">
+
+    {% for item in cart.items %}
+      {% render 'custom-cart-item-drawer', item: item %}
+    {% endfor %}
+
+  </div>
+</div>
+
+
+
+  {% comment %} footer {% endcomment %}
+
+  <div class="custom-cart-footer">
+    <h3>Total:
+      {{ cart.total_price | money }}
+    </h3>
+       <a href="/cart" class="View-cart">
+      View Cart
+    </a>
+
+    <a href="/checkout" class="checkout-btn">
+      Checkout
+    </a>
+  </div>
+</div>

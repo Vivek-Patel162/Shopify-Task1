@@ -1,0 +1,44 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "custompage-collection",
+      "settings": {
+        "header_alignment": "center",
+        "banner_height": 300,
+        "heading_size": 32,
+        "description_size": 16,
+        "show_product_count": true,
+        "description": true,
+        "enable_image": true,
+        "Layout_card_gap": 30,
+        "products_per_page": 8,
+        "mobile_columns": "2",
+        "columns": 3,
+        "card_gap": 10,
+        "enable_quick_add": true,
+        "enable_rating": true,
+        "enable_vendor": true,
+        "enable_filters": true,
+        "enable_collection_filter": true,
+        "enable_vender_filter": true,
+        "enable_availability_filter": true,
+        "enable_price_filter": true,
+        "enable_sorting": true,
+        "top": 36,
+        "bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
